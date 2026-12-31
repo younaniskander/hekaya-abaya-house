@@ -1,14 +1,122 @@
-# Welcome to your Lovable project
+# Hekaya Abaya House
+
+شوف اي اللي ناقص ف الكود و كمل علي لقيته 
+
+و هبعتلك اللوجو و عايز موقع كامل و نمشي اسبرنات منقسمة و مجرب كل جزء
+
+السلام عليكم، دي الحاجات اللي محتاجها تتنفذ في موقع الشوبيفاي بالظبط، وعلى أساسها هستلم منك:
+
+
+
+1- الموقع يكون عربي RTL بالكامل، وشغال على الموبايل بشكل ممتاز قبل الكمبيوتر، وسرعته عالية ويفتح بسرعة.
+
+
+
+2- الصفحة الرئيسية:
+
+- بانر رئيسي بصورة أو فيديو + زرار تسوقي الآن
+
+- شريط فوق مكتوب فيه: شحن لجميع المحافظات | دفع عند الاستلام | ديبوزيت حجز 50%
+
+- أقسام: عبايات سودا / عبايات ملونة / عبايات مناسبات / الأكثر مبيعاً
+
+- قسم الأكثر مبيعاً + وصل حديثاً
+
+- آراء عميلات
+
+- مكان لفيديوهات تعريف بالبراند وازاي العميلة تاخد مقاسها
+
+- فوتر فيه واتساب وفيسبوك وانستجرام وسياسات الشحن والاستبدال
+
+
+
+3- صفحة المنتج:
+
+- صور كتير + فيديو للعباية + زوم على القماش والتطريز
+
+- السعر واضح، ولو فيه خصم يظهر السعر قبل وبعد
+
+- اختيار المقاس + جدول مقاسات بالطول والوزن
+
+- خانات إجبارية: الطول والوزن، العميلة متقدرش تطلب من غيرهم
+
+- وصف كامل: نوع القماش، بيشف ولا لأ، تقيل ولا خفيف، الطرحة معاها ولا لأ
+
+- زرار اطلبي الآن + زرار اطلبي واتساب
+
+- مكتوب تحت الزرار مدة الشحن والدفع عند الاستلام وديبوزيت الحجز 50%
+
+- منتجات مشابهة تحت
+
+
+
+4- الطلب والدفع والشحن:
+
+- فورم طلب سريع في نفس صفحة المنتج من غير ما العميلة تعمل حساب
+
+- الاسم ورقم الموبايل والمحافظة والعنوان بالتفصيل
+
+- التأكد إن رقم الموبايل مكتوب صح
+
+- كل المحافظات موجودة وكل محافظة بسعر شحنها، وسعر الشحن يظهر قبل تأكيد الطلب
+
+- الدفع عند الاستلام + توضيح طريقة دفع ديبوزيت 50% فودافون كاش / انستاباي
+
+- يوصلي إشعار فوري بكل أوردر، والعميلة يوصلها تأكيد طلب
+
+- ربط شركة الشحن عشان أعمل البوليصة من الموقع
+
+
+
+5- صفحات أساسية:
+
+من نحن / ازاي تاخدي مقاسك / سياسة الشحن / سياسة الاستبدال والاسترجاع / الأسئلة الشائعة / تواصل معنا
+
+
+
+6- الربط والإعلانات:
+
+- ربط Meta Pixel + Conversions API وتسجيل مشاهدة المنتج والإضافة للسلة وبدء الطلب والشراء
+
+- ربط TikTok Pixel
+
+- ربط Google Analytics
+
+- تجربة شراء كاملة قدامي والتأكد إن البيكسل سجل عملية الشراء
+
+
+
+7- إضافات مهمة:
+
+- بحث وفلاتر بالمقاس واللون والسعر
+
+- سلة جانبية
+
+- أكواد خصم
+
+- زرار واتساب ثابت على الموبايل
+
+- SEO أساسي لكل منتج
+
+- تعليمي ازاي أضيف منتج وأعدل سعر وأتابع الأوردرات
+
+- تسليمي كل الحسابات والباسوردات
+
+
+
+الاستلام هيكون بعد ما أجرب أطلب أوردر كامل بنفسي من الموبايل ويوصلني التأكيد. Build a website with Shopify capability Build a website with Database capability
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://hekaya-abaya-house.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ccb54269-1c2d-48e8-8107-eca8982d966f).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +128,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
