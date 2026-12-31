@@ -1,0 +1,97 @@
+{
+  "source": "code-archive",
+  "artifact": "code_3.zip",
+  "capabilities": [
+    {
+      "capability": "application code and routes",
+      "source": "Manus React/Vite/Express archive",
+      "outcome": "Arabic RTL mobile-first storefront pages, information pages, original brand logo and story video are active and browser-checked on desktop and a 390px mobile screen",
+      "status": "verified",
+      "next_action": "continue Sprint 2 with the chosen Shopify store and real catalog"
+    },
+    {
+      "capability": "application schema",
+      "source": "Drizzle schema and SQL migrations",
+      "outcome": "Lovable Cloud stores guest orders and line details privately; governorate names are public while all 27 shipping fees remain unset pending owner values; RLS and seed count verified",
+      "status": "verified",
+      "next_action": "use secure server operations in Sprint 2 and enter approved shipping rates when supplied"
+    },
+    {
+      "capability": "application records",
+      "source": "no record export in archive",
+      "outcome": "The archive contains no MySQL record or product catalog export",
+      "status": "pending",
+      "next_action": "after preview request sanitized CSV or JSON exports of source orders and store records"
+    },
+    {
+      "capability": "authentication identities",
+      "source": "Manus user authentication code; no user export",
+      "outcome": "Source user identities are not included; guests do not need an account to shop, and any owner/admin account will use Lovable authentication",
+      "status": "pending",
+      "next_action": "after preview request the source identity export if migrating existing owner accounts"
+    },
+    {
+      "capability": "authorization",
+      "source": "archive authentication and data access code",
+      "outcome": "Guest orders and cart session records have row-level security enabled with no visitor policies; the application server receives the only table access",
+      "status": "verified_for_guest_data",
+      "next_action": "add and verify owner-scoped order management before exposing an admin screen"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "archive logo and brand video",
+      "outcome": "Original logo, brand story video and poster were uploaded as assets; three generated visual samples are explicitly labeled as illustrative",
+      "status": "verified_in_preview",
+      "next_action": "replace illustrative product imagery with the brand’s real catalog when connected"
+    },
+    {
+      "capability": "external providers",
+      "source": "Shopify Storefront configuration and storefront integrations",
+      "outcome": "Shopify storefront access and product catalog are not yet connected; store-creation choice is awaiting the owner’s answer",
+      "status": "pending_user_choice",
+      "next_action": "connect new or existing Shopify store after the user selects its setup type"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Express API routes",
+      "outcome": "Source API behaviors still to be moved into server-controlled routes and functions; no server routes were copied from the old host into the preview",
+      "status": "pending",
+      "next_action": "port catalog, cart and order operations after Shopify store choice"
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "archive code and route inventory",
+      "outcome": "No Shopify webhook or non-auth production callback was found in the archive; old host sign-in callbacks are replaced by Lovable authentication",
+      "status": "pending_auth_migration",
+      "next_action": "verify sign-in only if existing owner identities must be migrated"
+    },
+    {
+      "capability": "schedules",
+      "source": "archive code",
+      "outcome": "No scheduled tasks were present in the inspected source",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "secrets",
+      "source": "archive environment variable names only",
+      "outcome": "Only environment variable names were present; no credentials were included or copied",
+      "status": "pending",
+      "next_action": "link Shopify and request real marketing, shipping and messaging credentials only when those integrations are built"
+    },
+    {
+      "capability": "cutover",
+      "source": "Manus-hosted application",
+      "outcome": "The old hosted application has not been replaced by the current preview",
+      "status": "pending",
+      "next_action": "complete commerce integration and order verification before switching customers over"
+    },
+    {
+      "capability": "verification",
+      "source": "source tests and requested end-to-end purchase",
+      "outcome": "Twelve desktop/mobile browser checks passed; the full guest order, notification, payment and shipping flow is still pending",
+      "status": "partial",
+      "next_action": "finish and test each later sprint with the chosen store and real owner configuration"
+    }
+  ]
+}
