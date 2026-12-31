@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpLeft } from "lucide-react";
 
 import blackAbaya from "@/assets/hekaya-abaya-black.webp.asset.json";
@@ -9,18 +9,24 @@ import brandStory from "@/assets/hekaya-brand-story.mp4.asset.json";
 import storyPoster from "@/assets/hekaya-brand-story-poster.jpg.asset.json";
 import { StorefrontFooter } from "@/components/storefront-footer";
 import { StorefrontHeader } from "@/components/storefront-header";
+import { ShopifyProductCard } from "@/components/shopify-product-card";
+import { shopifyProductsQueryOptions } from "@/lib/shopify";
+import { useSuspenseQuery } from "@tanstack/react-query";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(shopifyProductsQueryOptions()),
   head: () => ({
     meta: [
-      { title: "حكاية للعبايات الخليجية | عبايتكِ حكايتكِ" },
-      { name: "description", content: "اكتشفي روح حكاية للعبايات الخليجية، وألقي نظرة على القصة ودليل المقاسات." },
-      { property: "og:title", content: "حكاية للعبايات الخليجية | عبايتكِ حكايتكِ" },
-      { property: "og:description", content: "عبايتكِ… حكايتكِ. اكتشفي تفاصيل من عالم حكاية." },
+      { title: "Hekaya | حكاية للعبايات الخليجية" },
+      { name: "description", content: "اكتشفي تشكيلة حكاية للعبايات الخليجية، وتسوّقي من الكتالوج الرسمي." },
+      { property: "og:title", content: "Hekaya | حكاية للعبايات الخليجية" },
+      { property: "og:description", content: "تسوّقي عبايات حكاية من الكتالوج الفعلي." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  errorComponent: () => <CatalogError />,
+  notFoundComponent: () => <CatalogError />,
   component: HomePage,
 });
 
@@ -31,17 +37,17 @@ const categories = [
   { title: "الأكثر مبيعًا", note: "تُحدّد بعد ربط الكتالوج", image: blackAbaya.url, label: "٠٤" },
 ];
 
-const sampleProducts = [
-  { title: "عباية سوداء — نموذج عرض", image: blackAbaya.url, group: "الأكثر مبيعًا" },
-  { title: "عباية زيتونية — نموذج عرض", image: oliveAbaya.url, group: "وصل حديثًا" },
-  { title: "عباية مناسبات — نموذج عرض", image: occasionAbaya.url, group: "الأكثر مبيعًا" },
-];
-
 function HomePage() {
-  const [productView, setProductView] = useState<"bestsellers" | "new">("bestsellers");
-  const displayedProducts = sampleProducts.filter((product) =>
-    productView === "bestsellers" ? product.group === "الأكثر مبيعًا" : product.group === "وصل حديثًا",
-  );
+  const { data: products } = useSuspenseQuery(shopifyProductsQueryOptions());
+  const [isHeroPlaying, setIsHeroPlaying] = useHeroMotionPreference();
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (isHeroPlaying) void video.play().catch(() => setIsHeroPlaying(false));
+    else video.pause();
+  }, [isHeroPlaying]);
 
   return (
     <>
@@ -50,22 +56,39 @@ function HomePage() {
         <section className="store-hero" aria-labelledby="hero-title">
           <div className="store-hero-inner">
             <div className="store-hero-copy">
-              <p className="eyebrow">حكاية تبدأ من أول خيط</p>
+              <p className="eyebrow">Hekaya — حكاية للعبايات الخليجية</p>
               <h1 id="hero-title">عبايتكِ…<br /><em>حكايتكِ.</em></h1>
               <p className="hero-description">تفاصيل خليجية بروح دافئة، ومساحة لاختيار عباية تشبهكِ.</p>
               <Link className="button button-primary" to="/" hash="products">
                 تسوّقي الآن <ArrowLeft size={17} aria-hidden="true" />
               </Link>
-              <p className="sample-notice">صور العرض توضيحية، والكتالوج الحقيقي سيظهر بعد ربط Shopify.</p>
+              <p className="sample-notice">تصفّحي المنتجات المتاحة من متجر حكاية.</p>
             </div>
             <div className="store-hero-media">
-              <img src={blackAbaya.url} alt="صورة توضيحية لعباية سوداء بتطريز نحاسي" width="1024" height="1536" fetchPriority="high" />
-              <span className="image-caption">صورة توضيحية وليست من الكتالوج</span>
+              <video
+                ref={heroVideoRef}
+                autoPlay={isHeroPlaying}
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={storyPoster.url}
+                aria-label="لقطة قصيرة من فيديو أتيليه حكاية"
+              >
+                <source src={brandStory.url} type="video/mp4" />
+              </video>
+              <button
+                className="hero-motion-toggle"
+                type="button"
+                onClick={() => setIsHeroPlaying((playing) => !playing)}
+              >
+                {isHeroPlaying ? "إيقاف حركة الفيديو" : "تشغيل حركة الفيديو"}
+              </button>
             </div>
           </div>
           <div className="hero-bottomline">
             <span>أناقة تحمل حكاية</span><span className="hero-bottomline-mark" aria-hidden="true" />
-            <span>حكاية للعبايات الخليجية</span>
+            <span>Hekaya — عبايتكِ حكايتكِ</span>
           </div>
         </section>
 
@@ -96,24 +119,21 @@ function HomePage() {
 
         <section className="content-section products-section" id="products" aria-labelledby="products-title">
           <div className="section-heading products-heading">
-            <div><p className="eyebrow">من عالم حكاية</p><h2 id="products-title">تصاميم <em>تُحبّ.</em></h2></div>
-            <div className="product-switch" role="group" aria-label="طريقة عرض صور المعاينة">
-              <button type="button" className={productView === "bestsellers" ? "is-selected" : ""} onClick={() => setProductView("bestsellers")}>الأكثر مبيعًا</button>
-              <button type="button" className={productView === "new" ? "is-selected" : ""} onClick={() => setProductView("new")}>وصل حديثًا</button>
+            <div><p className="eyebrow">اختاري إطلالتك</p><h2 id="products-title">تشكيلة <em>حكاية.</em></h2></div>
+            <span className="catalog-count">{products.length} منتج</span>
+          </div>
+          {products.length ? (
+            <div className="product-grid">
+              {products.map((product) => <ShopifyProductCard key={product.id} product={product} />)}
             </div>
-          </div>
-          <div className="preview-label">صور وأسماء توضيحية — ليست منتجات متاحة للبيع</div>
-          <div className="product-grid">
-            {displayedProducts.map((product) => (
-              <article className="preview-product" key={product.title}>
-                <div className="preview-product-image">
-                  <img src={product.image} alt={product.title} loading="lazy" width="1024" height="1536" />
-                  <span className="preview-product-badge">نموذج بصري</span>
-                </div>
-                <div className="preview-product-copy"><h3>{product.title}</h3><span>السعر والتفاصيل بعد ربط الكتالوج</span></div>
-              </article>
-            ))}
-          </div>
+          ) : (
+            <div className="catalog-empty" role="status">
+              <span className="catalog-empty-mark" aria-hidden="true">H</span>
+              <h3>لسه مفيش منتجات في المتجر</h3>
+              <p>اكتبي هنا اسم العباية وسعرها وتفاصيلها، وسأضيف منتجًا حقيقيًا إلى متجر Shopify.</p>
+              <span>لن تظهر أي منتجات توضيحية على أنها متاحة للشراء.</span>
+            </div>
+          )}
         </section>
 
         <section className="atelier-feature" aria-labelledby="atelier-title">
@@ -142,6 +162,29 @@ function HomePage() {
           <div><p className="eyebrow">مقاسك يفرق</p><h2 id="measure-title">خلّيها <em>مظبوطة عليكِ.</em></h2><p>دليل واضح يساعدكِ على تجهيز الطول والوزن لاختيار المقاس المناسب.</p></div>
           <Link className="button button-light" to="/size-guide">دليل المقاسات <ArrowLeft size={16} aria-hidden="true" /></Link>
         </section>
+      </main>
+      <StorefrontFooter />
+    </>
+  );
+}
+
+function useHeroMotionPreference() {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    setIsPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  return [isPlaying, setIsPlaying] as const;
+}
+
+function CatalogError() {
+  return (
+    <>
+      <StorefrontHeader />
+      <main className="catalog-empty" role="alert">
+        <h1>تعذر تحميل التشكيلة الآن</h1>
+        <p>جرّبي تحديث الصفحة بعد قليل.</p>
       </main>
       <StorefrontFooter />
     </>

@@ -9,7 +9,7 @@ export function StorefrontFooter() {
         <div className="footer-brand">
           <img src={logo.url} alt="حكاية للعبايات الخليجية" width="327" height="445" loading="lazy" />
           <p>حكاية خليجية تبدأ من أول خيط… وتكمل معاكي.</p>
-          <small>صور العرض الحالية توضيحية، والكتالوج الحقيقي سيُضاف بعد الربط.</small>
+          <small>منتجات حكاية الفعلية تُعرض من متجر Shopify.</small>
         </div>
         <div className="footer-column">
           <h2>خليكي قريبة</h2>
@@ -27,10 +27,10 @@ export function StorefrontFooter() {
         <div className="footer-contact">
           <h2>خليكي على تواصل</h2>
           <p>تُضاف روابط واتساب وفيسبوك وإنستجرام الرسمية بعد استلامها.</p>
-          <span>لا توجد روابط تواصل مفعّلة في المعاينة بعد.</span>
+          <span>تُضاف روابط التواصل الرسمية بعد استلامها.</span>
         </div>
       </div>
-      <div className="footer-bottom"><span>© حكاية للعبايات الخليجية</span><span>صُنعت بحب</span><Link to="/">العودة للأعلى ↑</Link></div>
+      <div className="footer-bottom"><span>© Hekaya — حكاية للعبايات الخليجية</span><span>حكاية تبدأ من أول خيط</span><Link to="/">العودة للأعلى ↑</Link></div>
     </footer>
   );
 }

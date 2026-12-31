@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { useCartSync } from "@/hooks/use-cart-sync";
+import { CartDrawer } from "@/components/cart-drawer";
 
 function NotFoundComponent() {
   return (
@@ -77,11 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "حكاية للعبايات الخليجية | عبايتكِ حكايتكِ" },
-      { name: "description", content: "تعرّفي على حكاية للعبايات الخليجية، واستكشفي تفاصيل الأتيليه ودليل المقاسات." },
-      { name: "author", content: "حكاية للعبايات الخليجية" },
-      { property: "og:title", content: "حكاية للعبايات الخليجية | عبايتكِ حكايتكِ" },
-      { property: "og:description", content: "تعرّفي على حكاية للعبايات الخليجية، واستكشفي تفاصيل الأتيليه ودليل المقاسات." },
+      { title: "Hekaya | حكاية للعبايات الخليجية" },
+      { name: "description", content: "اكتشفي عبايات حكاية وتسوّقي من التشكيلة الرسمية." },
+      { name: "author", content: "Hekaya" },
+      { property: "og:title", content: "Hekaya | حكاية للعبايات الخليجية" },
+      { property: "og:description", content: "اكتشفي عبايات حكاية وتسوّقي من التشكيلة الرسمية." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -116,11 +118,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useCartSync();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <CartDrawer />
     </QueryClientProvider>
   );
 }
