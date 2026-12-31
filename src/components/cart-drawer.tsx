@@ -37,11 +37,6 @@ export function CartDrawer() {
   }
 
   return (
-    <>
-      <button className="cart-trigger" type="button" aria-label={`فتح الحقيبة، ${totalItems} قطعة`} onClick={() => useCartStore.getState().openDrawer()}>
-        <ShoppingBag size={19} aria-hidden="true" />
-        {totalItems > 0 && <span className="cart-count">{totalItems}</span>}
-      </button>
       <Sheet open={isOpen} onOpenChange={(open) => open ? useCartStore.getState().openDrawer() : closeDrawer()}>
         <SheetContent side="right" className="cart-drawer" dir="rtl">
           <SheetHeader className="cart-drawer-heading">
@@ -86,6 +81,5 @@ export function CartDrawer() {
           )}
         </SheetContent>
       </Sheet>
-    </>
   );
 }
