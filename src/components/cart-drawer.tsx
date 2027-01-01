@@ -38,7 +38,18 @@ export function CartDrawer() {
 
   return (
       <Sheet open={isOpen} onOpenChange={(open) => open ? useCartStore.getState().openDrawer() : closeDrawer()}>
-        <SheetContent side="right" className="cart-drawer" dir="rtl">
+        <SheetContent
+          side="right"
+          className="cart-drawer"
+          dir="rtl"
+          onCloseAutoFocus={(event) => {
+            const trigger = document.getElementById("storefront-cart-trigger");
+            if (trigger) {
+              event.preventDefault();
+              trigger.focus();
+            }
+          }}
+        >
           <SheetHeader className="cart-drawer-heading">
             <SheetTitle>حقيبة حكاية</SheetTitle>
             <SheetDescription>{totalItems ? `${totalItems} قطعة في حقيبتك` : "الحقيبة فارغة حاليًا"}</SheetDescription>

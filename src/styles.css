@@ -381,7 +381,7 @@ em { color: var(--bronze); font-family: Georgia, "Times New Roman", serif; font-
 .store-hero-copy .eyebrow { color: var(--bronze-soft); font-weight: 700; }
 .store-hero h1 { font-weight: 700; letter-spacing: -0.045em; }
 .hero-description { color: color-mix(in oklab, var(--primary-foreground) 76%, transparent); }
-.store-hero-media video { width: 100%; height: 100%; min-height: 39rem; object-fit: cover; object-position: center; }
+.store-hero-media video { width: 100%; height: 100%; min-height: 39rem; object-fit: contain; object-position: center; background: var(--ink); }
 .hero-motion-toggle { position: absolute; inset-inline-start: 1rem; bottom: 1rem; padding: 0.45rem 0.7rem; border: 1px solid color-mix(in oklab, white 60%, transparent); background: color-mix(in oklab, var(--ink) 76%, transparent); color: white; cursor: pointer; font-size: 0.68rem; }
 .hero-motion-toggle:hover { border-color: var(--bronze-soft); color: var(--bronze-soft); }
 .store-hero .button-primary { background: var(--bronze); color: white; font-weight: 700; }
@@ -407,8 +407,8 @@ em { color: var(--bronze); font-family: Georgia, "Times New Roman", serif; font-
 .catalog-empty h1, .catalog-empty h3 { font-size: 1.25rem; font-weight: 700; }
 .catalog-empty p { color: var(--muted-foreground); font-size: 0.82rem; }
 .catalog-empty > span:last-child { color: var(--muted-foreground); font-size: 0.68rem; }
-.cart-drawer { display: flex; width: min(100vw, 32rem); flex-direction: column; padding: 1.5rem; }
-.cart-drawer-heading { padding-inline-end: 2rem; text-align: right; }
+.cart-drawer { display: flex; width: min(100vw, 32rem); max-width: 32rem; height: 100dvh; flex-direction: column; padding: 1.5rem; }
+.cart-drawer-heading { padding-inline-start: 2rem; text-align: right; }
 .cart-drawer-heading [data-slot="sheet-title"] { font-size: 1.35rem; }
 .cart-lines { display: grid; flex: 1; gap: 1rem; min-height: 0; overflow-y: auto; padding-block: 1.3rem; }
 .cart-line { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
@@ -483,7 +483,7 @@ em { color: var(--bronze); font-family: Georgia, "Times New Roman", serif; font-
   .header-shop-link svg { flex: 0 0 auto; color: var(--foreground); }
   .cart-trigger { flex: 0 0 auto; }
   .store-hero-inner { background: var(--ink); }
-  .store-hero-media { aspect-ratio: 0.95; }
+  .store-hero-media { aspect-ratio: 16 / 9; }
   .store-hero-media video { min-height: 0; height: 100%; object-position: center; }
   .hero-motion-toggle { inset-inline-start: 0.6rem; bottom: 0.6rem; font-size: 0.6rem; }
   .product-grid { gap: 0.75rem; }

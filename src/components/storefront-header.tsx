@@ -40,6 +40,7 @@ export function StorefrontHeader() {
             تسوّقي الآن <ArrowLeft size={15} aria-hidden="true" />
           </Link>
           <button
+            id="storefront-cart-trigger"
             className="cart-trigger"
             type="button"
             aria-label={`فتح الحقيبة، ${totalItems} قطعة`}
